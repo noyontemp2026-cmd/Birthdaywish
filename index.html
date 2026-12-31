@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d20">
+<title>Happy Birthday, My Love 💗</title>
+<style>
+:root{--pink:#ff8eb7;--rose:#ff5f9e;--cream:#fff2f7;--night:#160d20}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Georgia,'Times New Roman',serif;background:var(--night);color:var(--cream);overflow:hidden}
+body{background:radial-gradient(ellipse at 20% 15%,#49203e 0%,transparent 45%),radial-gradient(ellipse at 80% 85%,#2d214e 0%,transparent 50%),var(--night)}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.particle{position:absolute;bottom:-40px;animation:floatUp linear infinite;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.deck{height:100dvh;width:100%;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:18px}
+.slide{display:none;width:min(100%,560px);height:min(92dvh,850px);text-align:center;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:15px;animation:appear .65s ease}
+.slide.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.kicker{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffc3d9}
+h1{font-size:clamp(2.25rem,9vw,4.3rem);line-height:1.05;margin:4px 0;color:#fff4f8;text-shadow:0 0 28px #ff70ac77}
+h2{font-size:clamp(1.6rem,7vw,2.5rem);margin:0;color:#ffd3e3}
+p{font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.65;margin:0;white-space:pre-line}
+.hero-heart{font-size:clamp(4rem,20vw,7rem);filter:drop-shadow(0 0 20px #ff4c9c);animation:heartbeat 1.4s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
+.photo-frame{width:min(100%,430px);height:min(53dvh,520px);border:1px solid #ffc1d866;padding:8px;border-radius:25px;background:linear-gradient(145deg,#ffffff20,#ff85b51a);box-shadow:0 15px 50px #0005,0 0 35px #ff72ae22;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+.caption{padding:0 12px;max-width:480px;color:#ffe8f1}
+.caption .headline{display:block;font-size:clamp(1.35rem,5.7vw,2rem);color:#ffc0d9;margin-bottom:7px}
+.final-letter{background:#ffffff0b;border:1px solid #ffb8d733;border-radius:24px;padding:clamp(18px,5vw,28px);width:100%;max-height:65dvh;overflow:auto;box-shadow:0 12px 40px #0003}
+.final-letter p{text-align:left;font-size:clamp(.98rem,4vw,1.15rem)}
+button{border:0;color:#311324;background:linear-gradient(135deg,#ffd3e3,#ff86b5);border-radius:999px;padding:13px 23px;font:700 14px system-ui;box-shadow:0 5px 24px #ff75ab33;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+.controls{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;z-index:4;display:flex;justify-content:center;align-items:center;gap:14px;padding:0 12px}
+#counter{font:12px system-ui;color:#ffe0ec;letter-spacing:1px;min-width:48px}
+.tiny{font:12px system-ui;color:#ffd8e6aa}
+@media(min-width:700px){.slide{height:90vh}.photo-frame{height:min(55vh,500px)}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<main class="deck">
+<section class="slide active" id="slide1">
+<div class="kicker">A little surprise made just for you</div>
+<div class="hero-heart">💗</div>
+<h1>Happy Birthday<br>My Love!</h1>
+<p id="openingText">To the most beautiful part of my life…</p>
+<div class="tiny">✨ 3 years of us, and a lifetime to go ✨</div>
+<button onclick="go(1)">Open your surprise 💌</button>
+</section>
+<section class="slide" id="slide2">
+<div class="kicker">Memory 01 · My favorite person</div>
+<div class="photo-frame"><img src="photos/photo1.webp" alt="Our memory 1"></div>
+<div class="caption"><span class="headline" id="heading1">You feel like home 🏡</span><p id="caption1">No matter where life takes me, my heart always finds its way back to you.</p></div>
+</section>
+<section class="slide" id="slide3">
+<div class="kicker">Memory 02 · Your smile</div>
+<div class="photo-frame"><img src="photos/photo2.webp" alt="Our memory 2"></div>
+<div class="caption"><span class="headline" id="heading2">Your smile is my sunshine ☀️</span><p id="caption2">One little smile from you can make even my hardest day feel softer.</p></div>
+</section>
+<section class="slide" id="slide4">
+<div class="kicker">Memory 03 · Little moments</div>
+<div class="photo-frame"><img src="photos/photo3.webp" alt="Our memory 3"></div>
+<div class="caption"><span class="headline" id="heading3">Every moment matters 🥹</span><p id="caption3">It’s not just the big moments. The simple little moments with you are my treasures.</p></div>
+</section>
+<section class="slide" id="slide5">
+<div class="kicker">Memory 04 · My peace</div>
+<div class="photo-frame"><img src="photos/photo4.webp" alt="Our memory 4"></div>
+<div class="caption"><span class="headline" id="heading4">With you, the world feels calm 🌅</span><p id="caption4">I wish we could collect a thousand sunsets, side by side, just like this.</p></div>
+</section>
+<section class="slide" id="slide6">
+<div class="kicker">Memory 05 · Still choosing you</div>
+<div class="photo-frame"><img src="photos/photo5.webp" alt="Our memory 5"></div>
+<div class="caption"><span class="headline" id="heading5">My eyes will always search for you 💞</span><p id="caption5">Three years have passed, and my favorite view is still you looking at me.</p></div>
+</section>
+<section class="slide" id="slide7">
+<div class="kicker">One last thing, my love…</div>
+<div class="hero-heart">💌</div>
+<h2>To my favorite soul</h2>
+<div class="final-letter"><p id="finalText">Happy Birthday, my love. ❤️
+
+Three years with you have given me memories I’ll keep close to my heart. You are more than my girlfriend—you are my comfort, my happiness, and one of the most precious parts of my life.
+
+I may not always find the perfect words, but I hope you always feel how deeply you are loved. On your birthday, I wish you endless happiness, peace, beautiful dreams, and every good thing your heart deserves.
+
+Thank you for being you, and for being part of my life. No matter what the future brings, I hope we keep growing, laughing, understanding each other, and choosing each other—again and again.
+
+Happy Birthday, my princess. I love you so much. 💗
+— Yours, always</p></div>
+<div class="tiny">Made with all my love ✨</div>
+</section>
+</main>
+<div class="controls">
+<button id="prev" onclick="go(-1)" aria-label="Previous slide">← Back</button>
+<span id="counter">1 / 7</span>
+<button id="next" onclick="go(1)" aria-label="Next slide">Next →</button>
+</div>
+<script>
+// ✏️ EDIT YOUR WORDS HERE: replace the text inside quotes. Keep the image filenames unchanged.
+const captions = {
+  opening: "To the most beautiful part of my life…",
+  heading1: "You feel like home 🏡", caption1: "No matter where life takes me, my heart always finds its way back to you.",
+  heading2: "Your smile is my sunshine ☀️", caption2: "One little smile from you can make even my hardest day feel softer.",
+  heading3: "Every moment matters 🥹", caption3: "It’s not just the big moments. The simple little moments with you are my treasures.",
+  heading4: "With you, the world feels calm 🌅", caption4: "I wish we could collect a thousand sunsets, side by side, just like this.",
+  heading5: "My eyes will always search for you 💞", caption5: "Three years have passed, and my favorite view is still you looking at me.",
+  final: `Happy Birthday, my love. ❤️
+
+Three years with you have given me memories I’ll keep close to my heart. You are more than my girlfriend—you are my comfort, my happiness, and one of the most precious parts of my life.
+
+I may not always find the perfect words, but I hope you always feel how deeply you are loved. On your birthday, I wish you endless happiness, peace, beautiful dreams, and every good thing your heart deserves.
+
+Thank you for being you, and for being part of my life. No matter what the future brings, I hope we keep growing, laughing, understanding each other, and choosing each other—again and again.
+
+Happy Birthday, my princess. I love you so much. 💗
+— Yours, always`
+};
+document.getElementById('openingText').textContent=captions.opening;
+for(let i=1;i<=5;i++){document.getElementById('heading'+i).textContent=captions['heading'+i];document.getElementById('caption'+i).textContent=captions['caption'+i];}
+document.getElementById('finalText').textContent=captions.final;
+
+let current=0;const slides=[...document.querySelectorAll('.slide')];
+function go(delta){current=Math.max(0,Math.min(slides.length-1,current+delta));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=(current+1)+' / '+slides.length;document.getElementById('prev').style.visibility=current===0?'hidden':'visible';document.getElementById('next').textContent=current===slides.length-1?'Start over ↺':'Next →';if(current===slides.length-1)document.getElementById('next').onclick=()=>go(-6);else document.getElementById('next').onclick=()=>go(1);}
+let startX=0;document.querySelector('.deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.querySelector('.deck').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>55)go(dx<0?1:-1)},{passive:true});
+document.getElementById('prev').style.visibility='hidden';
+// Decorative floating hearts/stars
+const p=document.getElementById('particles');const symbols=['💗','💕','✨','🌸','♡'];for(let i=0;i<22;i++){let el=document.createElement('span');el.className='particle';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'%';el.style.animationDuration=(9+Math.random()*12)+'s';el.style.animationDelay=(-Math.random()*18)+'s';el.style.fontSize=(12+Math.random()*20)+'px';p.appendChild(el);}
+</script>
+</body>
+</html>
